@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 function resolveBaseUrl() {
-  const rawUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').trim();
+  const rawUrl = (
+    import.meta.env.VITE_API_URL || 'https://mediolive-backend.onrender.com'
+  ).trim();
   const withoutTrailingSlash = rawUrl.replace(/\/+$/, '');
 
   if (withoutTrailingSlash.endsWith('/api')) {
