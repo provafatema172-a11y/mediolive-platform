@@ -1,7 +1,18 @@
 import axios from 'axios';
 
+function resolveBaseUrl() {
+  const rawUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').trim();
+  const withoutTrailingSlash = rawUrl.replace(/\/+$/, '');
+
+  if (withoutTrailingSlash.endsWith('/api')) {
+    return withoutTrailingSlash;
+  }
+
+  return `${withoutTrailingSlash}/api`;
+}
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: resolveBaseUrl(),
 });
 
 API.interceptors.request.use(
